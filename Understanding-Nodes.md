@@ -8,53 +8,53 @@ Below is an example of an incredibly simple node. This node simply adds two floa
 // Node Template Definition 
 public class AddNode : Node<AddNode, AddNode.AddInstance>
 {
-	// Node Sockets 
-	public InputSocket ValueA;
-	public InputSocket ValueB;
+    // Node Sockets 
+    public InputSocket ValueA;
+    public InputSocket ValueB;
 
-	public OutputSocket Output;
+    public OutputSocket Output;
 
-	// Socket to Connector Mapping 
-	public override InputMap[] Inputs (IGraphConnections graph, Metadata instance) => new[]
-	{
-		graph.Connect(ref ValueA, ref instance.ValueA),
-		graph.Connect(ref ValueB, ref instance.ValueB)
-	};
+    // Socket to Connector Mapping 
+    public override InputMap[] Inputs (IGraphConnections graph, Metadata instance) => new[]
+    {
+        graph.Connect(ref ValueA, ref instance.ValueA),
+        graph.Connect(ref ValueB, ref instance.ValueB)
+    };
 
-	public override OutputMap[] Outputs (IGraphConnections graph, Metadata instance) => new[]
-	{
-		graph.Connect(ref Output, ref instance.Output)
-	};
+    public override OutputMap[] Outputs (IGraphConnections graph, Metadata instance) => new[]
+    {
+        graph.Connect(ref Output, ref instance.Output)
+    };
 
-	// Boilerplate Create Method
-	public override INodeInstance Create () => new Metadata ();
+    // Boilerplate Create Method
+    public override INodeInstance Create () => new Metadata ();
 
-	// Node Instance Definition
-	public class AddInstance : Instance
-	{
-		// Node Instance Connectors
-		public Input<float> ValueA;
-		public Input<float> ValueB;
+    // Node Instance Definition
+    public class AddInstance : Instance
+    {
+        // Node Instance Connectors
+        public Input<float> ValueA;
+        public Input<float> ValueB;
 
-		public Output<float> Output;
+        public Output<float> Output;
 
-		// Node Logic
-		public override void Setup (IGraphInstance graph, Actor target)
-		{
-			// Subscribe to events, setup variables...
-		}
+        // Node Logic
+        public override void Setup (IGraphInstance graph, Actor target)
+        {
+            // Subscribe to events, setup variables...
+        }
 
-		public override void OnInputChanged ()
-		{
-			// Fires when an input value changes.
-			Output.Value = ValueA.Value + ValueB.Value;
-		}
+        public override void OnInputChanged ()
+        {
+            // Fires when an input value changes.
+            Output.Value = ValueA.Value + ValueB.Value;
+        }
 
-		public override void Remove ()
-		{
-			// Unsubscribe from events, dispose members...
-		}
-	}
+        public override void Remove ()
+        {
+            // Unsubscribe from events, dispose members...
+        }
+    }
 }
 ```
 

@@ -1,0 +1,1 @@
+Currently; the most functional parts of RPGCore are the Packages and Behaviour systems. These can be run by opening the "src/RPGCore.sln" solution in [Visual Studio](https://visualstudio.microsoft.com/) and exceuting the `RPGCore.Runner` project. This project is designed to perform all of the operations available in RPGCore.
