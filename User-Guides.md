@@ -1,1 +1,2 @@
-**[📄&nbsp;Understanding Nodes](./Understanding-Nodes)**
+**[📄&nbsp;Getting Started](./Getting-Started)\
+[📄&nbsp;Understanding Nodes](./Understanding-Nodes)**
