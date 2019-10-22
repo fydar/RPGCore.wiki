@@ -2,19 +2,21 @@ A "node" is composed of a template and an in object that is instantiated per usa
 
 The node template has input and output "sockets" that define how nodes connect to eachother. These sockets have a corresponding object on the node instance that is hard-typed.
 
+## AddNode Example
+
 Below is an example of an incredibly simple node. This node simply adds two floats together and outputs the result. Note the distinctive sections marked with comments.
 
 ```csharp
-// Node Template Definition 
+// Node Template Definition
 public class AddNode : Node<AddNode, AddNode.AddInstance>
 {
-    // Node Sockets 
+    // Node Sockets
     public InputSocket ValueA;
     public InputSocket ValueB;
 
     public OutputSocket Output;
 
-    // Socket to Connector Mapping 
+    // Socket to Connector Mapping
     public override InputMap[] Inputs (IGraphConnections graph, Metadata instance) => new[]
     {
         graph.Connect(ref ValueA, ref instance.ValueA),
@@ -27,7 +29,7 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
     };
 
     // Boilerplate Create Method
-    public override INodeInstance Create () => new Metadata ();
+    public override AddInstance Create () => new AddInstance ();
 
     // Node Instance Definition
     public class AddInstance : Instance
