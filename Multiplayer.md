@@ -12,7 +12,7 @@ Gameplay can be made multiplayer with many different architectures. This means t
 
 Fully-Authoritative behaviours can be achieved by having some nodes that act as inputs from the client. These node can then fire behaviours on the server.
 
-For an example of this, think about the ActivatableNode that recieves input from the client and then consumes the item on the server. The consumption of the item is processed by the server.
+For an example of this, think about the `ActivatableNode` that recieves input from the client and then consumes the item on the server. The consumption of the item is processed by the server.
 
 All of the effects of client events inside the server simulation (such as stat increases or taking damage) should propegate to the clients.
 

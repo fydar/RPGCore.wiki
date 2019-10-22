@@ -96,7 +96,7 @@ Node Instances are serialized to store game state for save files.
     "Output": {
       "Connection": {
         "Value": 19,
-        "ConnectionType": "System.Int32, System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "ConnectionType": "System.Int32",
         "ConnectionId": 0
       }
     }
