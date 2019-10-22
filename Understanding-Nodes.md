@@ -60,6 +60,50 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
 }
 ```
 
+## Serialization and Deserialization
+
+### Node Template's
+
+Node templates are serialized and delivered to the game client to control behaviours within the game.
+
+```json
+{
+  "0x472c7ba2": {
+    "Type": "RPGCore.Behaviour.RollNode",
+    "Data": {
+      "MinValue": 15,
+      "MaxValue": 25,
+      "TooltipFormat": "{0}"
+    },
+    "Editor": {
+      "Position": {
+        "x": -117,
+        "y": -141
+      }
+    }
+  }
+}
+```
+
+### Node Instance's
+
+Node Instances are serialized to store game state for save files.
+
+```json
+{
+  "0x472c7ba2": {
+    "Seed": 55469312,
+    "Output": {
+      "Connection": {
+        "Value": 19,
+        "ConnectionType": "System.Int32, System.Private.CoreLib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "ConnectionId": 0
+      }
+    }
+  }
+}
+```
+
 ## Performance
 
 Creating and setting up a node at runtime doesn't perform any reflection. This is thanks to the "Socket to Connector Mapping" section; however allocations are made to allocate the result of it's evaluation. With .Net Standard 2.1 these can become `stackalloc`'s and return `IReadOnlySpan<InputMap>`'s instead
