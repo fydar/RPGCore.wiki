@@ -109,7 +109,7 @@ The Json Editor is currently undergoing development and lacks many usability fea
   "Name": "Fireball",
   "Description": "Fires a ball of fire that explodes on impact.",
   "Nodes": {
-    ["0a084c2c": {
+    "0a084c2c": {
       "Type": "RPGCore.Behaviour.RollNode",
       "Data": {
         "MinValue": 1,
@@ -131,7 +131,7 @@ The Json Editor is currently undergoing development and lacks many usability fea
         }
       }
     },
-    [ ... ],
+    ".....": { },
     "0a4f194f": {
       "Type": "RPGCore.Behaviour.AddNode",
       "Data": {
