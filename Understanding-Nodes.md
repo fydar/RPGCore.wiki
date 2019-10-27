@@ -17,13 +17,13 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
     public OutputSocket Output;
 
     // Socket to Connector Mapping
-    public override InputMap[] Inputs (IGraphConnections graph, Metadata instance) => new[]
+    public override InputMap[] Inputs (IGraphConnections graph, AddInstance instance) => new[]
     {
         graph.Connect(ref ValueA, ref instance.ValueA),
         graph.Connect(ref ValueB, ref instance.ValueB)
     };
 
-    public override OutputMap[] Outputs (IGraphConnections graph, Metadata instance) => new[]
+    public override OutputMap[] Outputs (IGraphConnections graph, AddInstance instance) => new[]
     {
         graph.Connect(ref Output, ref instance.Output)
     };
@@ -41,7 +41,7 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
         public Output<float> Output;
 
         // Node Logic
-        public override void Setup (IGraphInstance graph, Actor target)
+        public override void Setup (IGraphInstance graph)
         {
             // Subscribe to events, setup variables...
         }
