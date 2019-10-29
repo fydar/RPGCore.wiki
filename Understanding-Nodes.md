@@ -8,7 +8,7 @@ Below is an example of an incredibly simple node. This node simply adds two floa
 
 ```csharp
 // Node Template Definition
-public class AddNode : Node<AddNode, AddNode.AddInstance>
+public class AddNode : Node<AddNode>
 {
     // Node Sockets
     public InputSocket ValueA;
@@ -16,20 +16,8 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
 
     public OutputSocket Output;
 
-    // Socket to Connector Mapping
-    public override InputMap[] Inputs (IGraphConnections graph, AddInstance instance) => new[]
-    {
-        graph.Connect(ref ValueA, ref instance.ValueA),
-        graph.Connect(ref ValueB, ref instance.ValueB)
-    };
-
-    public override OutputMap[] Outputs (IGraphConnections graph, AddInstance instance) => new[]
-    {
-        graph.Connect(ref Output, ref instance.Output)
-    };
-
     // Boilerplate Create Method
-    public override AddInstance Create () => new AddInstance ();
+    public override INodeInstance Create () => new AddInstance ();
 
     // Node Instance Definition
     public class AddInstance : Instance
@@ -39,6 +27,18 @@ public class AddNode : Node<AddNode, AddNode.AddInstance>
         public Input<float> ValueB;
 
         public Output<float> Output;
+
+        // Socket to Connector Mapping
+        public override InputMap[] Inputs (IGraphConnections graph, AddNode node) => new[]
+        {
+            graph.Connect (ref node.ValueA, ref ValueA),
+            graph.Connect (ref node.ValueB, ref ValueB)
+        };
+
+        public override OutputMap[] Outputs (IGraphConnections graph, AddNode node) => new[]
+        {
+            graph.Connect (ref node.Output, ref Output)
+        };
 
         // Node Logic
         public override void Setup (IGraphInstance graph)
