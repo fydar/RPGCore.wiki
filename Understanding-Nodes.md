@@ -41,7 +41,7 @@ public class AddNode : Node<AddNode>
         };
 
         // Node Logic
-        public override void Setup (IGraphInstance graph)
+        public override void Setup ()
         {
             // Subscribe to events, setup variables...
         }
