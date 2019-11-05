@@ -1,23 +1,43 @@
 RPGCore plans to support multiplayer with it's server-only SDK and Unity-free content delivery system.
 
+Gameplay can be made multiplayer with many different architectures. This means that there won't be a once-size-fits all solution to making games multiplayer.
+
 ## Content Management
 
 RPGCore.Packages exposes functionality for building game data that's usable by both the server and the client.
 
-## Supporting Network Architectures
+## Fully-Authoritative Servers
 
-Gameplay can be made multiplayer with many different architectures. This means that there won't be a once-size-fits all solution to making games multiplayer.
+Fully-authoritative behaviours can be achieved by having some nodes that act as inputs from the client. These node can then fire behaviours on the server.
 
-### Fully-Authoritative Servers
+For an example of fully-authoritative behaviours, think about the `ActivatableNode` that receives input from the client and then consumes the item on the server.
 
-Fully-Authoritative behaviours can be achieved by having some nodes that act as inputs from the client. These node can then fire behaviours on the server.
+![View Network Architecture](img/view-network-architecture.png)
 
-For an example of this, think about the `ActivatableNode` that recieves input from the client and then consumes the item on the server. The consumption of the item is processed by the server.
+### The Game-Logic View
 
-All of the effects of client events inside the server simulation (such as stat increases or taking damage) should propegate to the clients.
+This layer of the network architecture is where all fo the gameplay logic happens. This runs on the server, but the client can use the same game-logic to perform client-side prediction and to understand the changes to the view.
 
-### Deterministic Lockstep Simulation
+### The View Dispatcher
 
-The mathmatics behind RPGCore can be modified to occompany deterministic simulation.
+The View Dispatcher determines what sub-set of the Game-Logic View that one (or more) players can see.
 
-The node-based architecture is unlikely to be able to be rewindable for deterministic simulations that require resimulation.
+- In a game of perfect knowledge, there can be a single View Dispatcher for multiple players
+- In a game of imperfect knowledge shared team-wide, there can be a single View Dispatcher for a team of players.
+- In a game of imperfect knowledge, there must be a single View Dispatcher for every player.
+
+The View Dispatcher modifies a view that can be efficiently synced across the network.
+
+### The Network Batcher
+
+This layer simply listens to changes that occur in the View Dispatcher's view, batches them and then sends them across the network. Similar to the View Dispatcher, this can be shared across multiple characters.
+
+### The View Mirror
+
+Consumes the RPC's emitted from the View Dispatcher in-order to replicate the view View Dispatchers view.
+
+## Deterministic Lockstep Simulation
+
+The mathematics behind RPGCore can be modified to accompany deterministic simulation.
+
+The node-based architecture is unlikely to be able to be rewindable for deterministic simulations that require re-simulation.
