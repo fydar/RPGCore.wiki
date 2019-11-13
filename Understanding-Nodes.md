@@ -17,7 +17,7 @@ public class AddNode : Node<AddNode>
     public OutputSocket Output;
 
     // Boilerplate Create Method
-    public override INodeInstance Create () => new AddInstance ();
+    public override INodeInstance Create() => new AddInstance();
 
     // Node Instance Definition
     public class AddInstance : Instance
@@ -29,30 +29,30 @@ public class AddNode : Node<AddNode>
         public Output<float> Output;
 
         // Socket to Connector Mapping
-        public override InputMap[] Inputs (IGraphConnections connections) => new[]
+        public override InputMap[] Inputs(IGraphConnections connections) => new[]
         {
-            connections.Connect (ref Node.ValueA, ref ValueA),
-            connections.Connect (ref Node.ValueB, ref ValueB)
+            connections.Connect(ref Node.ValueA, ref ValueA),
+            connections.Connect(ref Node.ValueB, ref ValueB)
         };
 
-        public override OutputMap[] Outputs (IGraphConnections connections) => new[]
+        public override OutputMap[] Outputs(IGraphConnections connections) => new[]
         {
-            connections.Connect (ref Node.Output, ref Output)
+            connections.Connect(ref Node.Output, ref Output)
         };
 
         // Node Logic
-        public override void Setup ()
+        public override void Setup()
         {
             // Subscribe to events, setup variables...
         }
 
-        public override void OnInputChanged ()
+        public override void OnInputChanged()
         {
             // Fires when an input value changes.
             Output.Value = ValueA.Value + ValueB.Value;
         }
 
-        public override void Remove ()
+        public override void Remove()
         {
             // Unsubscribe from events, dispose members...
         }

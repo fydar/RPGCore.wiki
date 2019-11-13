@@ -19,12 +19,12 @@ Don't insert a space between method name and its opening parenthesis for method 
 ```csharp
 private void Foo()
 {
-    Bar (4);
+    Bar(4);
 }
 
 private void Bar(int x)
 {
-    Foo ();
+    Foo();
 }
 ```
 
