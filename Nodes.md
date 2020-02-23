@@ -1,4 +1,4 @@
-A "node" is composed of a template and an in object that is instantiated per usage of this node. I'm going to refer to these as the template and the instance.
+A node is composed of a template and an object that is instantiated per usage of the node. I'm going to refer to these as the node template and the node instance.
 
 The node template has input and output "sockets" that define how nodes connect to eachother. These sockets have a corresponding object on the node instance that is hard-typed.
 
@@ -29,13 +29,13 @@ public class AddNode : Node<AddNode>
         public Output<float> Output;
 
         // Socket to Connector Mapping
-        public override InputMap[] Inputs(IGraphConnections connections) => new[]
+        public override InputMap[] Inputs(ConnectionMapper connections) => new[]
         {
             connections.Connect(ref Node.ValueA, ref ValueA),
             connections.Connect(ref Node.ValueB, ref ValueB)
         };
 
-        public override OutputMap[] Outputs(IGraphConnections connections) => new[]
+        public override OutputMap[] Outputs(ConnectionMapper connections) => new[]
         {
             connections.Connect(ref Node.Output, ref Output)
         };
@@ -61,6 +61,8 @@ public class AddNode : Node<AddNode>
 ```
 
 ## Serialization and Deserialization
+
+Both the node templates and the instanced versions of the templates are serializable. RPGCore uses [Json.NET](https://github.com/JamesNK/Newtonsoft.Json) for serialization.
 
 ### Node Template's
 
@@ -103,10 +105,3 @@ Node Instances are serialized to store game state for save files.
   }
 }
 ```
-
-## Performance
-
-Creating and setting up a node at runtime doesn't perform any reflection. This is thanks to the "Socket to Connector Mapping" section; however allocations are made to allocate the result of it's evaluation. With .Net Standard 2.1 these can become `stackalloc`'s and return `IReadOnlySpan<InputMap>`'s instead
- This will reduce allocations made when instantiating a node.
-
-Minimal allocations are made when creating node connections. A connection is represented by a single object which the `Input<T>` structs wrap.

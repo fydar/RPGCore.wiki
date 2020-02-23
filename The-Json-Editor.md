@@ -151,4 +151,4 @@ The Json Editor is currently undergoing development and lacks many usability fea
 
 The supplied configuration and sample data produced the below, work-in-progress UI.
 
-![Json Editor Preview](img/json-editor-preview.png)
+![Json Editor Preview](img/wip-editor.png)

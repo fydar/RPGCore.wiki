@@ -1,6 +1,12 @@
-In RPGCore, `.bhvr` represent the serialized `GraphTemplate`s that describe behaviours. `.bhvr` files are Json serialized and can be deserialized and editing using RPGCore's editor interface.
+A graph is composed of a template and an object that is instantiated per usage of the graph. I'm going to refer to these as the graph template and the graph instance.
 
-Below is an example of the content of a `.bhvr` file.
+The graph template is comprised of a collection of node templates.
+
+## Serialization and Deserialization
+
+Both the graph templates and the instances are serializable. RPGCore uses [Json.NET](https://github.com/JamesNK/Newtonsoft.Json) for serialization.
+
+### GraphTemplates
 
 ```json
 {

@@ -12,20 +12,6 @@ This will allow the `rpgcore` command to be available globally via the command l
 
 ## Commands
 
-### Build
-
-Builds any `.bproj`'s at the current directory.
-
-#### Usage
-
-```bash
-rpgcore build
-```
-
-### Format
-
-Formats any `.bproj`'s at the current directory. `.bproj`'s are XML text files; however convention allows for additional spacing between proerty section.
-
 #### Usage
 
 ```bash
